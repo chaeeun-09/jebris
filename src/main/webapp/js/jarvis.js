@@ -363,9 +363,11 @@
     // ---------- 호출: 동작(웹캠 제스처) / 소리(박수 소리) + 제스처 → 기능 연결 ----------
     //  새 제스처에 기능을 붙이려면 여기에 id: function(detail){...} 를 추가 (id는 gestures.js 참고)
     var GESTURE_ACTIONS = {
-        double_clap: function () { if (triggerUses('motion')) summon('motion'); },
         wave: function () { cancelAll('👋 손 흔들기 — 취소했어요'); },
-        open_palm: function () { if (audio || (window.speechSynthesis && speechSynthesis.speaking)) cancelAll('✋ 손바닥 — 멈췄어요'); },
+        open_palm: function () {
+            if (audio || (window.speechSynthesis && speechSynthesis.speaking)) { cancelAll('✋ 손바닥 — 멈췄어요'); return; }
+            if (triggerUses('motion')) summon('motion'); // 손바닥 펴기로 제브리스 호출
+        },
         thumbs_up: function () { toast('👍 엄지척 인식!', 'ok'); },
         v_sign: function () { toast('✌️ 브이 인식!', 'ok'); }
     };
